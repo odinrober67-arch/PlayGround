@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080e17">
+  <link rel="icon" href="data:,">
+  <title>AFTERHOURS — City Stories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Afterhours open city game"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">A</span><div><strong>AFTERHOURS</strong><small>THE CITY IS YOURS</small></div></div>
+    <div class="top-right"><span class="live-dot"></span><span id="clock">22:14</span><span class="weather">◌ &nbsp; 18°</span></div>
+  </header>
+  <section class="hud hidden-hud" id="hud">
+    <div class="mission-card"><div class="eyebrow"><span class="mission-dot"></span> TONIGHT'S RUN <span class="mission-status">ACTIVE</span></div><h1 id="mission-title">A favor for Frankie</h1><p id="mission-copy">Pick up the package and get it across town.</p><div class="mission-footer"><span id="mission-step">01 / 03 &nbsp; DELIVERY</span><span id="mission-reward">+$850</span></div><div class="progress"><i id="progress"></i></div></div>
+    <div class="wanted" id="wanted"><span>WANTED</span><div id="stars">◇ ◇ ◇</div></div>
+  </section>
+  <div class="right-stack hidden-hud"><div class="map-frame"><canvas id="map" width="176" height="176"></canvas><div class="map-label">DOWNTOWN · LIVE</div></div><div class="objective" id="objective"><span class="target-icon">◎</span><div><small>NEXT STOP</small><b id="objective-name">Vespucci Boulevard</b></div><strong id="distance">— m</strong></div></div>
+  <div class="bottom-left hidden-hud"><div class="vehicle"><span class="vehicle-icon">▰</span><div><b id="vehicle-name">Vapid Dominator</b><small>SPORT · 2022</small></div><span class="condition"><i></i><i></i><i></i><i></i><i></i></span></div><div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><kbd>SHIFT</kbd><span>BOOST</span><kbd>E</kbd><span>EXIT</span></div></div>
+  <div class="speedo hidden-hud"><div class="speed-value"><span id="speed">0</span><small>KM/H</small></div><div class="gear">D <span>·</span> SPORT</div><div class="speed-track"><i id="speedbar"></i></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="touch-controls hidden-hud" id="touch-controls"><div class="touch-pad"><button data-key="a">◀</button><div><button data-key="w">▲</button><button data-key="s">▼</button></div><button data-key="d">▶</button></div><div class="touch-actions"><button data-key="shift">BOOST</button><button data-key="e">ENTER / EXIT</button></div></div>
+  <div class="screen" id="intro"><div class="intro-copy"><div class="eyebrow"><span class="live-dot"></span> LOS SANTOS · 22:14 · CLEAR SKY</div><h1>After hours,<br><em>anything</em> goes.</h1><p>A city that never clocks out. One car, three deliveries, and a whole lot of ways to get there.</p><button id="start">START YOUR STORY <span>↗</span></button><div class="intro-meta"><span>OPEN CITY</span><i></i><span>NO RULES AFTER DARK</span><i></i><span>YOUR STORY</span></div></div><div class="intro-side"><span class="side-number">01</span><span>WEST COAST<br>STATE OF MIND</span></div><div class="intro-bottom">WASD / ARROWS TO DRIVE <span>·</span> E TO EXPLORE <span>·</span> SHIFT TO PUSH IT</div></div>
+  <div class="pause" id="pause"><div><span>PAUSED</span><h2>Take a breath.</h2><button id="resume">BACK TO THE CITY</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
