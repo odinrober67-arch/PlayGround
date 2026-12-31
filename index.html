@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071014" />
+  <title>Nightshift — City Drift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><span>NIGHTSHIFT <i> / CITY DRIFT</i></span></div>
+      <div class="top-location"><span class="live-dot"></span><span>AFTER HOURS</span><b>·</b><span>DOWNTOWN DISTRICT</span></div>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound"><span class="sound-bars">▂ ▅ ▃</span><span>SOUND ON</span></button>
+    </header>
+
+    <section id="menu" class="menu-layer">
+      <div class="menu-card">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE CITY IS YOURS</div>
+        <h1>OWN THE<br/><em>NIGHT.</em></h1>
+        <p class="intro-copy">Mall runs. Hotel boulevards. Backstreet slides.<br/>This city never closes.</p>
+        <div class="kart-pick-label"><span>01</span> CHOOSE YOUR RIDE</div>
+        <div id="kart-options" class="kart-options"></div>
+        <button id="start-button" class="start-button"><span>START YOUR ENGINE</span><b>↗</b></button>
+        <div class="menu-foot"><span>NO TRAFFIC. NO RULES.</span><span>JUST YOU &amp; THE CITY.</span></div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-stamp">FREE<br/>ROAM<br/><span>01 / 04</span></div>
+        <div class="hero-caption"><span>01 — CITY CENTRE</span><span>05.2 KM² TO EXPLORE</span></div>
+      </div>
+      <div class="menu-bottom"><span>SCROLL LESS. SEND IT MORE.</span><span>BUILT FOR THE LATE SHIFT <b>✳</b></span></div>
+    </section>
+
+    <section id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="stat-box speed-box"><div class="stat-label">SPEED <span>KM/H</span></div><div class="speed-value"><strong id="speed">000</strong><small>KM/H</small></div><div class="speed-track"><i id="speed-fill"></i></div></div>
+        <div class="stat-box score-box"><div class="stat-label">TOTAL STYLE</div><div class="score-value" id="score">000000</div><div class="score-sub"><span class="score-icon">✳</span> <span id="score-sub">DRIFT TO EARN POINTS</span></div></div>
+      </div>
+      <div class="hud-center"><div class="drift-callout" id="drift-callout"><span class="drift-flare">✦</span><span id="drift-text">GOOD SLIDE</span><b id="drift-points">+250</b></div></div>
+      <div class="hud-right">
+        <div class="map-frame"><div class="map-title">YOUR CITY <span>LIVE</span></div><canvas id="minimap" width="180" height="180"></canvas><div class="map-coords" id="coords">CENTRE · 00</div></div>
+        <button id="pause-button" class="pause-button"><span>Ⅱ</span> PAUSE</button>
+      </div>
+      <div class="objective"><span class="objective-icon">◇</span><span><b>MAKE SOME NOISE</b><small>CHAIN A DRIFT OR COLLECT A SHARD</small></span><i>HINT&nbsp; <kbd>SPACE</kbd> HANDBRAKE</i></div>
+      <div class="touch-controls" id="touch-controls"><button data-control="left">◀</button><div><button data-control="accelerate">▲</button><button data-control="brake">▼</button></div><button data-control="right">▶</button></div>
+    </section>
+
+    <section id="pause-layer" class="pause-layer hidden"><div class="pause-card"><div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED<span>.</span></h2><p>The city isn't going anywhere.</p><button id="resume-button" class="start-button"><span>BACK TO THE STREETS</span><b>↗</b></button><button id="garage-button" class="text-button">CHANGE YOUR RIDE</button></div></section>
+    <div id="toast" class="toast"></div>
+    <div class="loading"><span class="loading-mark">N</span><span>LIGHTING UP THE CITY</span></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
